@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Corporativo KAREX Network — Business Center Oaxaca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#181D22;
+    --ink-2:#232B33;
+    --parchment:#ECE3D0;
+    --parchment-2:#F5EFE1;
+    --oxblood:#7C2A2A;
+    --oxblood-2:#9A3939;
+    --brass:#B8922F;
+    --brass-light:#D8B856;
+    --steel:#4A5560;
+    --cyan:#5FD4D6;
+    --cyan-dim:rgba(95,212,214,0.35);
+    --line:rgba(236,227,208,0.14);
+    --line-dark:rgba(24,29,34,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--parchment);
+    color:var(--ink);
+    font-family:'Source Serif 4', serif;
+    line-height:1.6;
+    overflow-x:hidden;
+    position:relative;
+  }
+  /* global futuristic HUD grid overlay */
+  body::before{
+    content:"";
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(95,212,214,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(95,212,214,0.05) 1px, transparent 1px);
+    background-size:64px 64px;
+    mix-blend-mode:multiply;
+    opacity:0.6;
+  }
+  body::after{
+    content:"";
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(ellipse 700px 500px at 8% 0%, rgba(95,212,214,0.10), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 100% 100%, rgba(184,146,47,0.08), transparent 60%);
+  }
+  header, .hero, section, footer{position:relative; z-index:1;}
+  @keyframes scanline{
+    0%{ transform:translateY(-100%); }
+    100%{ transform:translateY(100%); }
+  }
+  @keyframes pulse-glow{
+    0%,100%{ opacity:0.5; }
+    50%{ opacity:1; }
+  }
+  h1,h2,h3,.display{
+    font-family:'Oswald', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+  }
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  @media (max-width:640px){ .wrap{padding:0 20px;} }
+
+  /* reduced motion */
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(24,29,34,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 32px;
+    max-width:1180px; margin:0 auto;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    color:var(--parchment);
+  }
+  .brand .mark{
+    width:34px; height:34px; border:1.5px solid var(--brass);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Oswald',sans-serif; font-weight:600; font-size:14px;
+    color:var(--brass); transform:rotate(45deg);
+    flex-shrink:0;
+  }
+  .brand .mark span{transform:rotate(-45deg);}
+  .brand .name{font-family:'Oswald',sans-serif; font-weight:600; font-size:16px; letter-spacing:0.06em;}
+  .brand .name small{display:block; font-family:'IBM Plex Mono',monospace; font-size:9px; color:var(--brass-light); letter-spacing:0.18em; font-weight:400; margin-top:2px;}
+  nav.links{display:flex; gap:30px;}
+  nav.links a{
+    color:var(--parchment); font-family:'IBM Plex Mono',monospace;
+    font-size:11px; letter-spacing:0.12em; text-transform:uppercase;
+    opacity:0.8; transition:opacity .2s, color .2s;
+    position:relative; padding-bottom:4px;
+  }
+  nav.links a:hover{opacity:1; color:var(--brass-light);}
+  .cta-btn{
+    background:var(--oxblood); color:var(--parchment);
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.1em;
+    text-transform:uppercase; padding:11px 20px; border:1px solid var(--brass);
+    transition:background .2s, transform .2s;
+    white-space:nowrap;
+  }
+  .cta-btn:hover{background:var(--oxblood-2); transform:translateY(-1px);}
+  .menu-toggle{display:none; background:none; border:none; color:var(--parchment); font-size:22px; cursor:pointer;}
+  @media (max-width:860px){
+    nav.links{display:none;}
+    .menu-toggle{display:block;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    background:
+      radial-gradient(ellipse at 20% -10%, rgba(122,42,42,0.35), transparent 55%),
+      radial-gradient(ellipse at 85% 15%, rgba(95,212,214,0.14), transparent 50%),
+      linear-gradient(180deg, #12161B 0%, var(--ink) 60%, #0F1317 100%);
+    color:var(--parchment);
+    display:flex; align-items:center;
+    padding:140px 0 100px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(95,212,214,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(95,212,214,0.08) 1px, transparent 1px);
+    background-size:46px 46px;
+    -webkit-mask-image:radial-gradient(ellipse 900px 600px at 75% 30%, black, transparent 75%);
+    mask-image:radial-gradient(ellipse 900px 600px at 75% 30%, black, transparent 75%);
+  }
+  .scanline{
+    position:absolute; left:0; right:0; height:120px;
+    background:linear-gradient(180deg, transparent, rgba(95,212,214,0.06), transparent);
+    animation:scanline 9s linear infinite;
+    pointer-events:none;
+  }
+  .hud-corner{
+    position:absolute; width:26px; height:26px; border:1px solid var(--cyan-dim); pointer-events:none;
+  }
+  .hud-corner.tl{top:24px; left:24px; border-right:none; border-bottom:none;}
+  .hud-corner.tr{top:24px; right:24px; border-left:none; border-bottom:none;}
+  .hud-corner.bl{bottom:24px; left:24px; border-right:none; border-top:none;}
+  .hud-corner.br{bottom:24px; right:24px; border-left:none; border-top:none;}
+  .topo{
+    position:absolute; inset:0; opacity:0.4; pointer-events:none;
+  }
+  .hero-grid{
+    position:relative; z-index:2;
+    display:grid; grid-template-columns:1.15fr 0.85fr; gap:50px; align-items:center;
+  }
+  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr;} }
+
+  .stamp{
+    display:inline-flex; align-items:center; gap:8px;
+    border:1px solid var(--brass); color:var(--brass-light);
+    font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.18em;
+    padding:7px 12px; margin-bottom:26px;
+  }
+  .stamp::before{content:"◆"; font-size:8px;}
+
+  .hero h1{
+    font-size:clamp(2.6rem, 6vw, 4.6rem);
+    line-height:1.02;
+    font-weight:700;
+    color:var(--parchment);
+    margin-bottom:26px;
+    max-width:14ch;
+  }
+  .hero h1 em{
+    font-style:normal; color:var(--brass-light);
+  }
+  .hero p.lead{
+    font-family:'Source Serif 4', serif; font-size:1.15rem;
+    color:rgba(236,227,208,0.82); max-width:46ch; margin-bottom:36px;
+  }
+  .hero-ctas{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:56px;}
+  .btn-primary{
+    background:var(--brass); color:var(--ink); font-family:'Oswald',sans-serif;
+    font-weight:600; letter-spacing:0.04em; text-transform:uppercase; font-size:14px;
+    padding:16px 30px; transition:transform .2s, background .2s;
+  }
+  .btn-primary:hover{background:var(--brass-light); transform:translateY(-2px);}
+  .btn-ghost{
+    border:1px solid rgba(236,227,208,0.4); color:var(--parchment);
+    font-family:'Oswald',sans-serif; font-weight:600; letter-spacing:0.04em;
+    text-transform:uppercase; font-size:14px; padding:16px 30px;
+    transition:border-color .2s, background .2s;
+  }
+  .btn-ghost:hover{border-color:var(--brass-light); background:rgba(236,227,208,0.06);}
+
+  .coords{
+    display:flex; gap:28px; flex-wrap:wrap;
+    font-family:'IBM Plex Mono',monospace; font-size:11px; color:rgba(236,227,208,0.6);
+    letter-spacing:0.08em; border-top:1px solid var(--line); padding-top:20px;
+  }
+  .coords b{color:var(--brass-light); display:block; font-size:15px; font-family:'Oswald',sans-serif; letter-spacing:0.02em; margin-bottom:2px;}
+
+  /* hero side compass card */
+  .hero-side{
+    position:relative;
+    border:1px solid var(--line);
+    padding:34px 28px;
+    background:rgba(236,227,208,0.03);
+  }
+  .compass{
+    width:120px; height:120px; margin:0 auto 20px;
+    position:relative;
+  }
+  .hero-side .quote{
+    font-family:'Source Serif 4',serif; font-style:italic; font-size:1.15rem;
+    text-align:center; color:var(--parchment); line-height:1.5; margin-bottom:14px;
+  }
+  .hero-side .quote-src{
+    text-align:center; font-family:'IBM Plex Mono',monospace; font-size:10.5px;
+    letter-spacing:0.15em; color:var(--brass-light); text-transform:uppercase;
+  }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{padding:110px 0;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:0.2em;
+    color:var(--oxblood); display:flex; align-items:center; gap:10px; margin-bottom:18px;
+  }
+  .eyebrow::before{content:""; width:34px; height:1px; background:var(--oxblood);}
+  h2.section-title{
+    font-size:clamp(1.9rem, 3.6vw, 2.9rem); font-weight:600; margin-bottom:22px; max-width:16ch;
+  }
+  .section-lead{max-width:60ch; font-size:1.08rem; color:var(--steel);}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid; grid-template-columns:0.9fr 1.1fr; gap:70px; align-items:start;
+  }
+  @media (max-width:900px){ .about-grid{grid-template-columns:1fr;} }
+  .about-stats{
+    display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line-dark);
+    border:1px solid var(--line-dark); margin-top:36px;
+  }
+  .about-stats div{background:var(--parchment-2); padding:22px 20px;}
+  .about-stats b{
+    display:block; font-family:'Oswald',sans-serif; font-size:2rem; color:var(--oxblood); font-weight:600;
+  }
+  .about-stats span{font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.1em; color:var(--steel); text-transform:uppercase;}
+
+  .about-copy p{margin-bottom:18px; color:var(--ink-2);}
+  .about-copy p:first-of-type::first-letter{
+    font-family:'Oswald',sans-serif; font-size:3.4rem; float:left; line-height:0.8;
+    padding:8px 10px 0 0; color:var(--oxblood); font-weight:600;
+  }
+
+  /* ---------- ARSENAL / SERVICES ---------- */
+  .arsenal{background:var(--ink); color:var(--parchment);}
+  .arsenal .eyebrow{color:var(--brass-light);}
+  .arsenal .eyebrow::before{background:var(--brass-light);}
+  .arsenal .section-lead{color:rgba(236,227,208,0.72);}
+  .card-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); margin-top:52px;
+  }
+  @media (max-width:960px){ .card-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:600px){ .card-grid{grid-template-columns:1fr;} }
+  .card{
+    background:var(--ink); padding:36px 26px; transition:background .25s, box-shadow .25s;
+    position:relative;
+  }
+  .card:hover{background:var(--ink-2); box-shadow:inset 0 0 0 1px var(--cyan-dim);}
+  .card .num{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--brass); letter-spacing:0.1em;}
+  .card h3{font-size:1.15rem; margin:16px 0 12px; font-weight:600; letter-spacing:0.01em;}
+  .card p{font-family:'Source Serif 4',serif; font-size:0.94rem; color:rgba(236,227,208,0.68); text-transform:none; letter-spacing:normal;}
+  .card .icon{width:36px; height:36px; margin-bottom:8px;}
+
+  /* ---------- CAMPAIGN ROUTE (signature) ---------- */
+  .campaign{position:relative; overflow:hidden;}
+  .route-card{
+    position:relative; border:1px solid var(--line-dark); background:var(--parchment-2);
+    padding:60px 40px 40px; margin-top:54px;
+  }
+  .route-card .tag{
+    position:absolute; top:-14px; left:40px; background:var(--oxblood); color:var(--parchment);
+    font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.16em;
+    padding:7px 14px;
+  }
+  .route-svg{width:100%; height:auto; display:block;}
+  .route-legend{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:28px; margin-top:36px;
+  }
+  @media (max-width:900px){ .route-legend{grid-template-columns:1fr 1fr;} }
+  @media (max-width:560px){ .route-legend{grid-template-columns:1fr;} }
+  .route-legend .stage b{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--oxblood); letter-spacing:0.1em; display:block; margin-bottom:6px;
+  }
+  .route-legend .stage h4{font-size:1.02rem; font-family:'Oswald',sans-serif; text-transform:none; letter-spacing:0.01em; font-weight:600; margin-bottom:6px;}
+  .route-legend .stage p{font-size:0.9rem; color:var(--steel);}
+
+  /* ---------- TESTIMONIOS ---------- */
+  .testimonios{background:var(--parchment); border-top:1px solid var(--line-dark);}
+  .testi-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:26px; margin-top:52px;
+  }
+  @media (max-width:980px){ .testi-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:640px){ .testi-grid{grid-template-columns:1fr;} }
+  .testi-card{
+    background:var(--parchment-2); border:1px solid var(--line-dark);
+    padding:16px 16px 4px; transition:border-color .2s, transform .2s;
+    display:flex; flex-direction:column;
+  }
+  .testi-card:hover{border-color:var(--oxblood); transform:translateY(-3px);}
+  .testi-tag{
+    font-size:10.5px; letter-spacing:0.12em; color:var(--oxblood);
+    margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--line-dark);
+  }
+  .testi-card .instagram-media{margin:0 !important; width:100% !important; min-width:0 !important;}
+  .testi-note{
+    margin-top:36px; font-size:10.5px; letter-spacing:0.1em; color:var(--steel); text-align:center;
+  }
+
+  /* ---------- SOCIAL / FILAS ---------- */
+  .social{background:var(--parchment-2); border-top:1px solid var(--line-dark); border-bottom:1px solid var(--line-dark);}
+  .social-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:22px; margin-top:48px; max-width:800px;}
+  @media (max-width:700px){ .social-grid{grid-template-columns:1fr;} }
+  .social-card{
+    background:var(--parchment); border:1px solid var(--line-dark); padding:32px 28px;
+    transition:transform .2s, border-color .2s;
+    display:flex; flex-direction:column; height:100%;
+  }
+  .social-card:hover{transform:translateY(-4px); border-color:var(--oxblood); box-shadow:0 0 0 1px var(--cyan-dim);}
+  .social-card .plat{
+    display:flex; align-items:center; gap:10px; font-family:'Oswald',sans-serif;
+    font-weight:600; font-size:1.1rem; margin-bottom:14px;
+  }
+  .social-card .plat .dot{width:9px; height:9px; background:var(--oxblood); border-radius:50%;}
+  .social-card .handle{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--steel); margin-bottom:18px;}
+  .social-card .stat-row{display:flex; gap:22px; margin-bottom:20px;}
+  .social-card .stat-row div b{display:block; font-family:'Oswald',sans-serif; font-size:1.5rem; color:var(--oxblood);}
+  .social-card .stat-row div span{font-family:'IBM Plex Mono',monospace; font-size:9.5px; letter-spacing:0.1em; color:var(--steel); text-transform:uppercase;}
+  .social-card p.desc{font-size:0.92rem; color:var(--ink-2); flex-grow:1; margin-bottom:20px;}
+  .social-card .go{
+    align-self:flex-start; font-family:'IBM Plex Mono',monospace; font-size:11px;
+    letter-spacing:0.1em; text-transform:uppercase; border-bottom:1px solid var(--oxblood); padding-bottom:3px;
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start;}
+  @media (max-width:900px){ .contact-grid{grid-template-columns:1fr;} }
+  .field-list{list-style:none; margin-top:30px;}
+  .field-list li{
+    display:flex; gap:18px; padding:18px 0; border-bottom:1px solid var(--line-dark);
+  }
+  .field-list .k{font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.12em; color:var(--oxblood); width:110px; flex-shrink:0; padding-top:3px;}
+  .field-list .v{font-family:'Source Serif 4',serif; font-size:1rem;}
+  .map-box{
+    display:block;
+    border:1px solid var(--line-dark); background:var(--ink); color:var(--parchment);
+    aspect-ratio:1/1; position:relative; overflow:hidden;
+    transition:border-color .2s;
+  }
+  .map-box:hover{border-color:var(--cyan-dim);}
+  .map-box svg{position:absolute; inset:0; width:100%; height:100%;}
+  .map-box .pin-label{
+    position:absolute; bottom:0; left:0; right:0;
+    padding:34px 22px 18px;
+    background:linear-gradient(0deg, rgba(15,19,23,0.92), transparent);
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.08em; color:var(--brass-light);
+  }
+  .map-box .pin-label b{display:block; color:var(--parchment); font-family:'Oswald',sans-serif; font-size:1rem; letter-spacing:0.02em; margin-bottom:4px;}
+
+  form.recruit{margin-top:30px; display:flex; flex-direction:column; gap:16px;}
+  form.recruit input, form.recruit textarea{
+    background:transparent; border:none; border-bottom:1px solid var(--steel);
+    font-family:'Source Serif 4',serif; font-size:1rem; padding:10px 2px; color:var(--ink);
+    outline:none; transition:border-color .2s;
+  }
+  form.recruit input::placeholder, form.recruit textarea::placeholder{color:var(--steel); opacity:0.7;}
+  form.recruit input:focus, form.recruit textarea:focus{border-color:var(--oxblood);}
+  form.recruit button{margin-top:8px; align-self:flex-start;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink); color:rgba(236,227,208,0.6); padding:50px 0 30px;}
+  .footer-grid{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:30px; padding-bottom:30px; border-bottom:1px solid var(--line);}
+  footer .brand .name{color:var(--parchment);}
+  .footer-links{display:flex; gap:40px; flex-wrap:wrap;}
+  .footer-links div h5{font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.16em; color:var(--brass-light); margin-bottom:12px; text-transform:uppercase;}
+  .footer-links div a{display:block; font-size:13px; margin-bottom:8px; opacity:0.75; transition:opacity .2s;}
+  .footer-links div a:hover{opacity:1;}
+  .footer-bottom{display:flex; justify-content:space-between; padding-top:22px; font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.06em; flex-wrap:wrap; gap:10px;}
+
+  /* reveal on scroll */
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="#top" class="brand">
+      <div class="mark"><span>K</span></div>
+      <div class="name">CORPORATIVO KAREX<small>Business Center · Oaxaca</small></div>
+    </a>
+    <nav class="links">
+      <a href="#quienes-somos">Quiénes somos</a>
+      <a href="#arsenal">Qué ofrecemos</a>
+      <a href="#ruta">Ruta de campaña</a>
+      <a href="#testimonios">Testimonios</a>
+      <a href="#redes">Redes</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a href="#contacto" class="cta-btn">Únete a la red</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <svg class="topo" viewBox="0 0 1200 800" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#B8922F" stroke-width="1">
+      <path d="M-50,120 C 200,60 400,180 650,110 S 1100,40 1250,100" opacity="0.45"/>
+      <path d="M-50,220 C 220,170 420,270 660,200 S 1100,150 1250,210" opacity="0.35"/>
+      <path d="M-50,320 C 240,260 460,360 680,290 S 1100,250 1250,310" opacity="0.25"/>
+      <path d="M-50,560 C 200,620 420,520 660,600 S 1080,660 1250,590" opacity="0.3"/>
+      <path d="M-50,660 C 220,720 440,630 680,700 S 1080,740 1250,680" opacity="0.2"/>
+    </g>
+    <g fill="none" stroke="#5FD4D6" stroke-width="1">
+      <path d="M700,40 L820,40 L860,80 L860,180 L920,240" opacity="0.35"/>
+      <path d="M980,120 L980,260 L1050,330 L1050,420" opacity="0.3"/>
+      <path d="M760,340 L900,340 L940,380 L940,520" opacity="0.28"/>
+      <path d="M60,420 L160,420 L200,460 L340,460" opacity="0.25"/>
+    </g>
+    <g fill="#5FD4D6">
+      <circle cx="860" cy="180" r="3" opacity="0.8"/>
+      <circle cx="980" cy="260" r="3" opacity="0.7"/>
+      <circle cx="940" cy="380" r="3" opacity="0.7"/>
+      <circle cx="200" cy="460" r="3" opacity="0.6"/>
+    </g>
+  </svg>
+  <div class="scanline" style="top:0;"></div>
+  <div class="hud-corner tl"></div>
+  <div class="hud-corner tr"></div>
+  <div class="hud-corner bl"></div>
+  <div class="hud-corner br"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="stamp">CONFIDENCIAL · MENTORÍA EMPRESARIAL</div>
+      <h1>Si quieres la <em>victoria</em>,<br>tendrás que ir a la guerra.</h1>
+      <p class="lead">Corporativo KAREX Network es el business center donde emprendedores de Oaxaca reciben la mentoría, la estrategia y las alianzas que se necesitan para dejar de sobrevivir el mercado y empezar a conquistarlo.</p>
+      <div class="hero-ctas">
+        <a href="#contacto" class="btn-primary">Quiero mi mentoría</a>
+        <a href="#ruta" class="btn-ghost">Ver la ruta de campaña</a>
+      </div>
+      <div class="coords">
+        <div><b>Barrio de Jalatlaco</b>Cuartel general · Oaxaca de Juárez, MX</div>
+        <div><b>172 comunicados</b>Enviados desde el frente digital</div>
+        <div><b>+1,500 aliados</b>En la comunidad KAREX</div>
+      </div>
+    </div>
+    <div class="hero-side reveal">
+      <svg class="compass" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="60" cy="60" r="54" fill="none" stroke="#B8922F" stroke-width="1"/>
+        <circle cx="60" cy="60" r="40" fill="none" stroke="#B8922F" stroke-width="0.6" opacity="0.6"/>
+        <g stroke="#ECE3D0" stroke-width="1" opacity="0.7">
+          <line x1="60" y1="10" x2="60" y2="22"/>
+          <line x1="60" y1="98" x2="60" y2="110"/>
+          <line x1="10" y1="60" x2="22" y2="60"/>
+          <line x1="98" y1="60" x2="110" y2="60"/>
+        </g>
+        <polygon points="60,26 68,60 60,94 52,60" fill="#7C2A2A" opacity="0.9"/>
+        <polygon points="26,60 60,52 94,60 60,68" fill="#B8922F" opacity="0.85"/>
+        <circle cx="60" cy="60" r="4" fill="#ECE3D0"/>
+        <text x="60" y="18" text-anchor="middle" fill="#D8B856" font-size="8" font-family="IBM Plex Mono">N</text>
+      </svg>
+      <p class="quote">"En KAREX no encontramos suerte, encontramos estrategia. Cada aliado que entra sale con un plan de batalla, no con una promesa."</p>
+      <p class="quote-src">— Dirección Corporativo KAREX Network</p>
+    </div>
+  </div>
+</section>
+
+<section id="quienes-somos">
+  <div class="wrap about-grid">
+    <div>
+      <div class="eyebrow mono">Quiénes somos</div>
+      <h2 class="section-title">Un cuartel general para emprendedores, no una oficina más.</h2>
+      <p class="section-lead">Formamos empresarios con mentalidad de campaña: objetivos claros, disciplina de ejecución y aliados que cubren tus flancos.</p>
+    </div>
+    <div class="about-copy reveal">
+      <p>Corporativo KAREX Network opera como business center en el Barrio de Jalatlaco, Oaxaca de Juárez, y reúne a quienes están decididos a dejar de trabajar para el negocio de alguien más y construir el propio. No prometemos atajos: ofrecemos mentoría real, alianzas estratégicas y una comunidad que exige resultados.</p>
+      <p>Cada persona que se integra recibe acompañamiento directo, acceso a capacitación en estrategia comercial ("business hacks") y una red de contactos pensada para abrir puertas que, en solitario, tardarían años en abrirse.</p>
+      <div class="about-stats">
+        <div><b>1,500+</b><span>Aliados en la comunidad</span></div>
+        <div><b>172</b><span>Comunicados de estrategia</span></div>
+        <div><b>3</b><span>Frentes activos: mentoría, alianzas, formación</span></div>
+        <div><b>1</b><span>Cuartel general en Oaxaca</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="arsenal" id="arsenal">
+  <div class="wrap">
+    <div class="eyebrow mono">Qué ofrecemos</div>
+    <h2 class="section-title">El arsenal estratégico</h2>
+    <p class="section-lead">Cuatro frentes de trabajo diseñados para que pases de tener una idea a comandar un negocio.</p>
+    <div class="card-grid">
+      <div class="card reveal">
+        <div class="num mono">Frente 01</div>
+        <h3>Mentoría personalizada</h3>
+        <p>Acompañamiento uno a uno para diagnosticar tu punto de partida y trazar un plan de acción realista hacia convertirte en empresario.</p>
+      </div>
+      <div class="card reveal">
+        <div class="num mono">Frente 02</div>
+        <h3>Alianzas estratégicas</h3>
+        <p>Conexión con otros aliados y negocios de la red para crear acuerdos que multiplican alcance sin multiplicar el gasto.</p>
+      </div>
+      <div class="card reveal">
+        <div class="num mono">Frente 03</div>
+        <h3>Business hacks</h3>
+        <p>Sesiones prácticas sobre negociación, control de negocio y decisiones inteligentes, sin teoría de manual.</p>
+      </div>
+      <div class="card reveal">
+        <div class="num mono">Frente 04</div>
+        <h3>Comunidad KAREX</h3>
+        <p>Un grupo de personas exigiéndose mutuamente avanzar, para que ninguna batalla se libre en soledad.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="campaign" id="ruta">
+  <div class="wrap">
+    <div class="eyebrow mono">Ruta de campaña</div>
+    <h2 class="section-title">De recluta a empresario, paso a paso</h2>
+    <p class="section-lead">Así se ve el trayecto de quien entra a KAREX buscando mentoría y sale dirigiendo su propio negocio.</p>
+
+    <div class="route-card reveal">
+      <div class="tag mono">Mapa de campaña</div>
+      <svg class="route-svg" viewBox="0 0 1000 200" xmlns="http://www.w3.org/2000/svg">
+        <line x1="60" y1="100" x2="940" y2="100" stroke="#4A5560" stroke-width="1.5" stroke-dasharray="3 7"/>
+        <g>
+          <circle cx="90" cy="100" r="9" fill="#7C2A2A"/>
+          <circle cx="356" cy="100" r="9" fill="#7C2A2A"/>
+          <circle cx="623" cy="100" r="9" fill="#B8922F"/>
+          <circle cx="900" cy="100" r="9" fill="#B8922F"/>
+          <circle cx="90" cy="100" r="16" fill="none" stroke="#7C2A2A" stroke-width="1"/>
+          <circle cx="900" cy="100" r="16" fill="none" stroke="#B8922F" stroke-width="1"/>
+        </g>
+        <g font-family="IBM Plex Mono" font-size="11" fill="#4A5560" text-anchor="middle">
+          <text x="90" y="70">PUNTO 01</text>
+          <text x="356" y="70">PUNTO 02</text>
+          <text x="623" y="70">PUNTO 03</text>
+          <text x="900" y="70">PUNTO 04</text>
+        </g>
+      </svg>
+      <div class="route-legend">
+        <div class="stage">
+          <b>Punto 01</b>
+          <h4>Diagnóstico</h4>
+          <p>Evaluamos en qué terreno estás parado: ideas, recursos y punto de partida real.</p>
+        </div>
+        <div class="stage">
+          <b>Punto 02</b>
+          <h4>Formación</h4>
+          <p>Entras a mentoría y talleres de estrategia comercial para construir tu plan de negocio.</p>
+        </div>
+        <div class="stage">
+          <b>Punto 03</b>
+          <h4>Alianzas</h4>
+          <p>Te conectamos con la red para abrir acuerdos, clientes y aliados clave.</p>
+        </div>
+        <div class="stage">
+          <b>Punto 04</b>
+          <h4>Comando propio</h4>
+          <p>Ejecutas y sostienes tu negocio con la comunidad KAREX respaldando tu siguiente movimiento.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonios" id="testimonios">
+  <div class="wrap">
+    <div class="eyebrow mono">Reportes de campaña</div>
+    <h2 class="section-title">Testimonios desde el frente</h2>
+    <p class="section-lead">Voces reales de la comunidad KAREX, tal como se publicaron en nuestras redes: sin editar, sin filtros de guion.</p>
+
+    <div class="testi-grid">
+
+      <div class="testi-card reveal">
+        <div class="testi-tag mono">Reporte 01 · Publicación</div>
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Cup7xwyro8e/" data-instgrm-version="14"></blockquote>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="testi-tag mono">Reporte 02 · Publicación</div>
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Cr_fl35L_Y5/" data-instgrm-version="14"></blockquote>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="testi-tag mono">Reporte 03 · Reel</div>
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DNnw2sbsRr9/" data-instgrm-version="14"></blockquote>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="testi-tag mono">Reporte 04 · Reel</div>
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DLiPtfrRF39/" data-instgrm-version="14"></blockquote>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="testi-tag mono">Reporte 05 · Reel</div>
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DK-5a1sRvtO/" data-instgrm-version="14"></blockquote>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="testi-tag mono">Reporte 06 · Reel</div>
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DJIDNkoxQsF/" data-instgrm-version="14"></blockquote>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="testi-tag mono">Reporte 07 · Reel</div>
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DIg11IxxiEs/" data-instgrm-version="14"></blockquote>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="testi-tag mono">Reporte 08 · Reel</div>
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DIKUVxEx45P/" data-instgrm-version="14"></blockquote>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="testi-tag mono">Reporte 09 · Reel</div>
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DHg89pwxas2/" data-instgrm-version="14"></blockquote>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="testi-tag mono">Reporte 10 · Reel</div>
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DHUl4a3Ryvq/" data-instgrm-version="14"></blockquote>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="testi-tag mono">Reporte 11 · Reel</div>
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DGhBWOxRJlC/" data-instgrm-version="14"></blockquote>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="testi-tag mono">Reporte 12 · Reel</div>
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DFudIzsvd9n/" data-instgrm-version="14"></blockquote>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="testi-tag mono">Reporte 13 · Reel</div>
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DFoVDTGM9zA/" data-instgrm-version="14"></blockquote>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="testi-tag mono">Reporte 14 · Publicación</div>
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/CwBTTvWLVpk/" data-instgrm-version="14"></blockquote>
+      </div>
+
+    </div>
+
+    <p class="testi-note mono">Contenido embebido directamente desde Instagram · Corporativo KAREX Network</p>
+  </div>
+</section>
+
+<section class="social" id="redes">
+  <div class="wrap">
+    <div class="eyebrow mono">Nuestras filas</div>
+    <h2 class="section-title">Sigue la campaña en redes</h2>
+    <p class="section-lead">Contenido de estrategia, alianzas y motivación, publicado desde el cuartel general de Oaxaca.</p>
+    <div class="social-grid">
+      <a class="social-card reveal" href="https://www.instagram.com/corporativo_karex_network/" target="_blank" rel="noopener">
+        <div class="plat"><span class="dot"></span>Instagram</div>
+        <div class="handle">@corporativo_karex_network</div>
+        <div class="stat-row">
+          <div><b>197</b><span>Seguidores</span></div>
+          <div><b>172</b><span>Publicaciones</span></div>
+        </div>
+        <p class="desc">Mentoría y apoyo para emprender, en formato de reels y comunicados diarios.</p>
+        <span class="go mono">Ver perfil →</span>
+      </a>
+      <a class="social-card reveal" href="https://www.facebook.com/corporativokarexnetwork/" target="_blank" rel="noopener">
+        <div class="plat"><span class="dot"></span>Facebook</div>
+        <div class="handle">Corporativo KAREX Network</div>
+        <div class="stat-row">
+          <div><b>1.5K</b><span>Me gusta</span></div>
+          <div><b>26</b><span>Visitaron la sede</span></div>
+        </div>
+        <p class="desc">Business hacks, alianzas estratégicas y actividad del business center en Oaxaca.</p>
+        <span class="go mono">Ver página →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="wrap contact-grid">
+    <div>
+      <div class="eyebrow mono">Contacto</div>
+      <h2 class="section-title">Preséntate en el cuartel general</h2>
+      <p class="section-lead">Escríbenos o visítanos. La primera conversación de estrategia no tiene costo.</p>
+      <ul class="field-list">
+        <li><span class="k mono">Dirección</span><span class="v">Primera Privada de Blvd. Eduardo Vasconcelos 101, Barrio de Jalatlaco, 68000 Oaxaca de Juárez, Oax. <a href="https://maps.app.goo.gl/Tpwc6TKR3BR3EBZeA" target="_blank" rel="noopener" style="color:var(--oxblood); text-decoration:underline;">Ver en Google Maps ↗</a></span></li>
+        <li><span class="k mono">Teléfono</span><span class="v">951 111 02 72</span></li>
+        <li><span class="k mono">Instagram</span><span class="v">@corporativo_karex_network</span></li>
+        <li><span class="k mono">Facebook</span><span class="v">/corporativokarexnetwork</span></li>
+      </ul>
+      <form class="recruit" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Mensaje enviado ✓';">
+        <input type="text" placeholder="Nombre completo" required>
+        <input type="tel" placeholder="Teléfono" required>
+        <button type="submit" class="btn-primary" style="border:none; cursor:pointer;">Solicitar mentoría</button>
+      </form>
+    </div>
+    <div class="map-box reveal">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d238.38771957898194!2d-96.71442773319353!3d17.062695139178786!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1ses-419!2smx!4v1783409157040!5m2!1ses-419!2smx" width="100%" height="100%" style="border:0; display:block; filter:grayscale(0.15) contrast(1.05);" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <div class="pin-label mono" style="pointer-events:none;">
+        <b>Barrio de Jalatlaco</b>
+        <a href="https://maps.app.goo.gl/Tpwc6TKR3BR3EBZeA" target="_blank" rel="noopener" style="pointer-events:auto; color:var(--brass-light);">Blvd. Eduardo Vasconcelos 101 · Oaxaca de Juárez · Ver en Google Maps ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <a href="#top" class="brand">
+        <div class="mark"><span>K</span></div>
+        <div class="name">CORPORATIVO KAREX<small>Business Center · Oaxaca</small></div>
+      </a>
+      <div class="footer-links">
+        <div>
+          <h5>Sitio</h5>
+          <a href="#quienes-somos">Quiénes somos</a>
+          <a href="#arsenal">Qué ofrecemos</a>
+          <a href="#ruta">Ruta de campaña</a>
+          <a href="#testimonios">Testimonios</a>
+        </div>
+        <div>
+          <h5>Redes</h5>
+          <a href="https://www.instagram.com/corporativo_karex_network/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/corporativokarexnetwork/" target="_blank" rel="noopener">Facebook</a>
+        </div>
+        <div>
+          <h5>Contacto</h5>
+          <a href="tel:+529511110272">951 111 02 72</a>
+          <a href="#contacto">Solicitar mentoría</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Corporativo KAREX Network</span>
+      <span>Si quieres la victoria, tendrás que ir a la guerra.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(el=>io.observe(el));
+</script>
+
+<script async src="https://www.instagram.com/embed.js"></script>
+
+</body>
+</html>
